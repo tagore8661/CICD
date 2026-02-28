@@ -228,6 +228,51 @@ Git Repository ←→ ArgoCD Application ←→ Kubernetes Cluster
 - Git repository with Kubernetes manifests
 - Docker Hub with application images
 
+### Repository Structure:
+   ```
+   config-repo/
+   └── dev/
+       ├── deployment.yaml
+       └── service.yaml
+   ```
+**File: deployment.yaml**
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-deployment
+spec:
+  selector:
+    matchLabels:
+      app: myapp
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: myapp
+        image: myorg/myapp:1.0
+        ports:
+        - containerPort: 8080
+```
+
+**File: service.yaml**
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-service
+spec:
+  selector:
+    app: myapp
+  ports:
+  - port: 8080
+    protocol: TCP
+    targetPort: 8080
+```
+
 ### Step 1: Install ArgoCD
 
 ```bash
